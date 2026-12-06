@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ink-900 font-sans text-white antialiased; }
+  :focus-visible { outline: 2px solid #f2a03d; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #f2a03d; color: #000; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.18em] text-saffron-400; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-[15px] font-medium text-black transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_32px_4px_rgba(255,255,255,0.2)] active:scale-[0.97]; }
+  .btn-ghost { @apply liquid-glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[13px] font-medium tracking-wide text-white/90 transition-colors hover:text-white; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[13px] text-white/80 transition-colors hover:bg-white/10; }
+  .chip[aria-pressed='true'] { @apply border-saffron-500 bg-saffron-500 text-black; }
+  .skeleton { @apply relative overflow-hidden bg-ink-700; }
+  .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent; }
+}
+
+/* Liquid-glass utility (from the Wanderful hero spec) */
+.liquid-glass {
+  background: rgba(255,255,255,0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+  position: relative;
+  overflow: hidden;
+}
+.liquid-glass::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Leaflet map theming */
+.map-dark .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.55); }
+.map-dark { background: #0b0b0d; }
+.map-dark .leaflet-control-attribution { background: rgba(11,11,13,.75); color: #aaa; }
+.map-dark .leaflet-control-attribution a { color: #f2a03d; }
+.map-dark .leaflet-bar a { background: #1c1c21; color: #fff; border-color: #2a2a31; }
+.map-pin-wrap { background: none; border: none; }
+.map-pin { display: block; width: 18px; height: 18px; margin: 5px; border-radius: 50%; background: #f2a03d; border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(242,160,61,.3), 0 4px 12px rgba(0,0,0,.5); transition: transform .2s; }
+.map-pin:hover { transform: scale(1.25); }
+.map-pin.is-active { background: #fff; border-color: #f2a03d; transform: scale(1.4); box-shadow: 0 0 0 7px rgba(242,160,61,.4); }
+.leaflet-tooltip { background: #0b0b0d; color: #fff; border: 1px solid #2a2a31; border-radius: 8px; box-shadow: none; padding: 4px 10px; }
+.leaflet-tooltip-top:before { border-top-color: #0b0b0d; }
+.leaflet-container:focus-visible, .leaflet-marker-icon:focus-visible { outline: 2px solid #f2a03d; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
